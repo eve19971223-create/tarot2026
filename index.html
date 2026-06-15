@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+  <meta name="theme-color" content="#6b21a8">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="每日塔羅">
+  <meta name="description" content="每天抽一張塔羅牌，了解今日運勢與指引">
+  <link rel="manifest" href="manifest.json">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=Cinzel:wght@400;600&family=Noto+Serif+TC:wght@300;400;600;700&family=Noto+Sans+TC:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <title>每日塔羅占卜</title>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1 class="title">每日塔羅占卜</h1>
+      <p class="subtitle">✦ DAILY TAROT READING ✦</p>
+      <p class="date" id="date-display"></p>
+    </header>
+
+    <!-- 分頁標籤 -->
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="today">今日占卜</button>
+      <button class="tab-btn" data-tab="history">歷史記錄</button>
+    </div>
+
+    <!-- 今日占卜 -->
+    <div class="tab-panel active" id="panel-today">
+      <div class="card-area">
+        <div class="card" id="card">
+          <div class="card-back">
+            <div class="card-back-symbol">🔮</div>
+            <div class="card-back-text">點擊翻牌</div>
+          </div>
+          <div class="card-front" id="card-front-symbol">
+            <div class="card-corner tl"></div>
+            <div class="card-corner tr"></div>
+            <div class="card-corner bl"></div>
+            <div class="card-corner br"></div>
+            <div class="card-border"></div>
+            <div class="card-front-symbol" id="card-symbol"></div>
+            <div class="card-front-name" id="card-name"></div>
+            <div class="card-front-en" id="card-en"></div>
+            <div class="card-suit" id="card-suit"></div>
+            <span class="reversed-badge" id="reversed-badge">逆位</span>
+          </div>
+        </div>
+      </div>
+
+      <button class="draw-btn" id="draw-btn">🌟 抽取今日塔羅</button>
+      <p class="hint">全副 78 張牌 · 含逆位解讀 · 每天一張</p>
+
+      <div class="result" id="result">
+        <div class="result-card">
+          <div class="result-section">
+            <div class="section-label">今日運勢</div>
+            <p class="section-text" id="today-msg"></p>
+          </div>
+          <div class="divider"></div>
+          <div class="result-section">
+            <div class="section-label">今日建議</div>
+            <p class="section-text" id="advice-msg"></p>
+          </div>
+          <div class="divider"></div>
+          <div class="result-section">
+            <div class="section-label">關鍵詞</div>
+            <p class="keywords" id="keywords"></p>
+          </div>
+        </div>
+        <button class="share-btn" id="share-btn">分享今日運勢</button>
+      </div>
+    </div>
+
+    <!-- 歷史記錄 -->
+    <div class="tab-panel" id="panel-history">
+      <div class="history-header">過去的牌陣記錄</div>
+      <div id="history-list"></div>
+    </div>
+
+    <footer>全副 78 張塔羅 · 含逆位 · 僅供娛樂參考</footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
